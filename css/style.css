@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Baloo+2:wght@700;800&family=Imperial+Script&display=swap');
+
+*{
+  margin:0;
+  box-sizing: border-box;
+}
+body{
+    color: #333;
+    font-family: 'Quicksand', sans-serif;
+    text-align: center;
+    padding: 10px;
+    overflow-x: hidden;
+}
+#grainient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+}
+#intro {
+    margin-top: 150px;
+}
+#asciiTitle {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    height: 110px;
+    margin: 0 auto;
+}
+#introText {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.7;
+    letter-spacing: 0.2px;
+    color: aliceblue;
+    max-width: 480px;
+    margin: 200px auto 0 auto;
+}
+.word {
+    display: inline-block;
+}
+#signature {
+    font-family: 'Imperial Script';
+    color: aliceblue;
+    font-size: 72px;
+    display: inline-block;
+    margin-top: 4px;
+}
+#introImage {
+    width: 100px;
+    height: auto;
+    margin-bottom: 20px;
+    position: absolute;
+    top: 26%;
+    left: 23%;
+    opacity: 0.65;
+}
+#introImage2 {
+    width: 80px;
+    height: auto;
+    margin-bottom: 20px;
+    position: absolute;
+    top: 26%;
+    left: 66%;
+    opacity: 0.65;
+}
+#introImage3 {
+    width: 350px;
+    height: auto;
+    margin-bottom: 20px;
+    position: absolute;
+    top: 40%;
+    left: -17%;
+    opacity: 0.65;
+}
+#introImage4 {
+    width: 350px;
+    height: auto;
+    margin-bottom: 20px;
+    position: absolute;
+    top: -14%;
+    left: 65%;
+    opacity: 0.65;
+    transform: rotate(30deg);
+}
+
+/* Botón estilo "glass" — semi-transparente con blur, se llena de blanco al hover */
+#buttonIntro {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 15px 42px;
+    border-radius: 50px;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 22px rgba(60, 10, 90, 0.25);
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1),
+                background 0.35s ease,
+                color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+#buttonIntro:hover {
+    background-color: #fff;
+    color: #a24fce;
+    border-color: #fff;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(60, 10, 90, 0.35);
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+    #intro {
+        margin-top: 90px;
+    }
+    #asciiTitle {
+        height: 90px;
+    }
+    #introText {
+        font-size: 14px;
+        line-height: 1.6;
+        max-width: 92%;
+        padding: 0 6px;
+    }
+    #signature {
+        font-size: 48px;
+    }
+    #buttonIntro {
+        padding: 13px 32px;
+        font-size: 13px;
+        letter-spacing: 1px;
+        margin-top: 20px;
+    }
+    #introImage {
+        width: 60px;
+        top: 20%;
+        left: 6%;
+    }
+    #introImage2 {
+        width: 48px;
+        top: 20%;
+        left: 74%;
+    }
+    #introImage3 {
+        width: 200px;
+        top: 6%;
+        left: -22%;
+    }
+    #introImage4 {
+        width: 200px;
+        top: -8%;
+        left: 58%;
+    }
+}
+
+@media (max-width: 380px) {
+    #introText {
+        font-size: 13px;
+    }
+    #signature {
+        font-size: 40px;
+    }
+    #buttonIntro {
+        padding: 12px 26px;
+        font-size: 12px;
+    }
+}

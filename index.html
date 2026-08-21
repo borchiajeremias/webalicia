@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Recuerdos con ali</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <canvas id="grainient"></canvas>
+    <section id="intro">
+        <img src="img/charizard.png" alt="Intro Image" id="introImage">
+        <img src="img/giratina.png" alt="Intro Image" id="introImage2">
+        <div id="asciiTitle"></div>
+        <p id="introText">Hice este pequeño lugar para guardar algunas cosas que no quería que quedaran solamente en mi memoria. No es una aplicación, ni busca ser perfecta: es apenas un rincón de internet armado a mano, pensado únicamente para vos. Cada parte que vas a encontrar acá adentro guarda un pedacito de nosotros.
+            <br><br>
+            Hay amores que se viven como se respira, sin pensarlo. Y hay otros —como el nuestro— que se viven como se lee un poema prohibido: despacio, con el pulso acelerado, sabiendo que algo en uno va a quedar herido de belleza.
+            <br><br>
+            Sos el veneno dulce que elegí beber una y mil veces, el jardín oscuro donde prefiero perderme antes que encontrar el camino de vuelta. En cada silencio tuyo hay una tormenta que amo más que cualquier calma; en cada gesto, una flor que se abre justo en la grieta entre lo eterno y lo efímero.
+            <br><br>
+            Que este lugar sea entonces eso: un altar pequeño, un exceso necesario, un rincón oscuro y dulce que te pertenece.
+            <br><br>
+            att: tu solcito <br><strong><span id="signature">Jere.</span></strong><br>
+        </p>
+        <a href="inicio.html" id="buttonIntro">Entrar</a>
+    </section>
+        <img src="img/estrella.png" alt="Intro Image" id="introImage3">
+        <img src="img/flor.png" alt="Intro Image" id="introImage4">
+
+    <script src="js/grainient.js"></script>
+    <script type="module">
+        import { initParticleText } from './js/particle-text.js';
+
+        const titleContainer = document.getElementById('asciiTitle');
+        initParticleText(titleContainer, {
+            text: 'Ali...',
+            color: '#f0f8ff',
+            fontFamily: "'Baloo 2', sans-serif"
+        });
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="js/smooth-scroll.js"></script>
+    <script src="js/scroll-reveal.js"></script>
+    <script>
+        window.initScrollReveal(document.getElementById('introText'), {
+            baseOpacity: 0,
+            enableBlur: true,
+            baseRotation: 5,
+            blurStrength: 10
+        });
+    </script>
+    <script src="js/grainient.js"></script>
+    <script src="js/click-spark.js"></script>
+</body>
+</html>
