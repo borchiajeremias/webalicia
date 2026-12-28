@@ -8,7 +8,7 @@ const PASOS = [
     foto: 'distancia.jpg',
     puntos: [
       { nombre: 'Yo, en Garín.', coords: [-34.42806300587921, -58.75611069080919] },
-      { nombre: 'Vos, en Ciudadela.', coords: [-34.644041879723474, -58.53097940277634] }
+      { nombre: 'Vos, en Ciudadela.', coords: [-34.64414696383681, -58.53108202392189] }
     ]
   },
   {
@@ -40,7 +40,8 @@ const PASOS = [
     texto: 'Nuestro lugar especial, te vi con el rabillo del ojo y cuando me abrazaste senti sensaciones que jamas habia sentido, el 8 de enero fue el mejor día de mi vida.',
     foto: 'persona4.jpg', // ejemplo: 'belgrano.jpg'
     puntos: [
-      { nombre: 'Muñoz, Garin', coords: [-34.55800535525548, -58.44995831825016] }
+      { nombre: 'Muñoz', coords: [-34.64414696383681, -58.53108202392189] }
+      { nombre: 'Garín.', coords: [-34.42806300587921, -58.75611069080919] },
     ]
   },
     {
@@ -48,7 +49,7 @@ const PASOS = [
     texto: 'Nuestro lugar especial, te vi con el rabillo del ojo y cuando me abrazaste senti sensaciones que jamas habia sentido, el 8 de enero fue el mejor día de mi vida.',
     foto: 'persona5.jpg', // ejemplo: 'belgrano.jpg'
     puntos: [
-      { nombre: 'Estación Belgrano C, Buenos Aires', coords: [-34.55800535525548, -58.44995831825016] }
+      { nombre: 'Florianopolis, Brasil', coords: [-27.427170648565117, -48.45852181308231] }
     ]
   },
 ];
