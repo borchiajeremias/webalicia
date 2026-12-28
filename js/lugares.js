@@ -40,8 +40,8 @@ const PASOS = [
     texto: 'Nuestro lugar especial, te vi con el rabillo del ojo y cuando me abrazaste senti sensaciones que jamas habia sentido, el 8 de enero fue el mejor día de mi vida.',
     foto: 'persona4.jpg', // ejemplo: 'belgrano.jpg'
     puntos: [
-      { nombre: 'Muñoz', coords: [-34.64414696383681, -58.53108202392189] }
-      { nombre: 'Garín.', coords: [-34.42806300587921, -58.75611069080919] },
+      { nombre: 'Muñoz', coords: [-34.64414696383681, -58.53108202392189] },
+      { nombre: 'Garín.', coords: [-34.42806300587921, -58.75611069080919] }
     ]
   },
     {
