@@ -18,8 +18,7 @@ const PASOS = [
     puntos: [
       { nombre: 'Estación Belgrano C, Buenos Aires', coords: [-34.55800535525548, -58.44995831825016] }
     ]
-  }
-],
+  },
    {
     titulo: 'Empezó nuestra relación',
     texto: 'Fue un 11 de enero de 2025, desde la caida torpe con los aspersores hasta el beso que nos dimos, esos son mis 7 segundos.',
@@ -27,4 +26,5 @@ const PASOS = [
     puntos: [
       { nombre: 'Plaza Barrancas de Belgrano, Buenos Aires', coords: [-34.560330266418525, -58.4476237824224] }
     ]
-  }:
+  }
+];
