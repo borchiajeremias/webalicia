@@ -1,9 +1,9 @@
 (() => {
   // Ajustá acá: archivo (en /audio), segundo de inicio (1:25 = 85) y volumen (0 a 1).
   const PISTAS = {
-    portada:  { archivo: 'portada.mp3',  titulo: 'Canción de la portada', artista: '', desde: 0, volumen: 0.4 },
-    inicio:   { archivo: 'inicio.mp3',   titulo: 'Canción del inicio',    artista: '', desde: 0, volumen: 0.4 },
-    historia: { archivo: 'historia.mp3', titulo: 'Nuestra canción',       artista: '', desde: 0, volumen: 0.4 }
+    portada:  { archivo: 'portada.mp3',  titulo: 'Canción de la portada', artista: '', desde: 0, volumen: 0.15 },
+    inicio:   { archivo: 'inicio.mp3',   titulo: 'Canción del inicio',    artista: '', desde: 0, volumen: 0.15 },
+    historia: { archivo: 'historia.mp3', titulo: 'Nuestra canción',       artista: '', desde: 0, volumen: 0.15 }
   };
   const yo = document.currentScript;
   const p = PISTAS[yo.dataset.pista];
