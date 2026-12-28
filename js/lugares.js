@@ -26,5 +26,29 @@ const PASOS = [
     puntos: [
       { nombre: 'Plaza Barrancas de Belgrano, Buenos Aires', coords: [-34.560330266418525, -58.4476237824224] }
     ]
-  }
+  },
+    {
+    titulo: 'Nuestras primeras cocinadas',
+    texto: 'Nuestro lugar especial, te vi con el rabillo del ojo y cuando me abrazaste senti sensaciones que jamas habia sentido, el 8 de enero fue el mejor día de mi vida.',
+    foto: 'persona.jpg', // ejemplo: 'belgrano.jpg'
+    puntos: [
+      { nombre: 'Muñoz, Ciudadela', coords: [-34.64414696383681, -58.53108202392189] }
+    ]
+  },
+    {
+    titulo: 'Primeras fiestas juntos',
+    texto: 'Nuestro lugar especial, te vi con el rabillo del ojo y cuando me abrazaste senti sensaciones que jamas habia sentido, el 8 de enero fue el mejor día de mi vida.',
+    foto: 'persona.jpg', // ejemplo: 'belgrano.jpg'
+    puntos: [
+      { nombre: 'Muñoz, Garin', coords: [-34.55800535525548, -58.44995831825016] }
+    ]
+  },
+    {
+    titulo: 'Aniversario y Viaje a Brasil',
+    texto: 'Nuestro lugar especial, te vi con el rabillo del ojo y cuando me abrazaste senti sensaciones que jamas habia sentido, el 8 de enero fue el mejor día de mi vida.',
+    foto: 'persona.jpg', // ejemplo: 'belgrano.jpg'
+    puntos: [
+      { nombre: 'Estación Belgrano C, Buenos Aires', coords: [-34.55800535525548, -58.44995831825016] }
+    ]
+  },
 ];
