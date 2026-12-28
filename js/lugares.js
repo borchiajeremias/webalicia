@@ -4,11 +4,11 @@
 const PASOS = [
   {
     titulo: 'A la distancia',
-    texto: 'Nos conocimos por internet, cada uno desde su lugar.',
+    texto: 'Nos conocimos por internet, nos distanciaban 42km y 8 años.<br> fueron 3 años por chat llenos de recuerdos y conversaciones<br> que voy a recordar siempre',
     foto: '',
     puntos: [
-      { nombre: 'Yo, en Garín (1619), Buenos Aires', coords: [-34.4230, -58.7420] },
-      { nombre: 'Vos, en Ciudadela, Buenos Aires', coords: [-34.6370, -58.5390] }
+      { nombre: 'Yo, en Garín, Buenos Aires', coords: [-34.42806300587921, -58.75611069080919] },
+      { nombre: 'Vos, en Ciudadela, Buenos Aires', coords: [-34.644041879723474, -58.53097940277634] }
     ]
   },
   {
