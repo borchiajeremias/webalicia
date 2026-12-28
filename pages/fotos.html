@@ -10,7 +10,7 @@
   main{position:relative;z-index:1;text-align:center;overflow:hidden;padding:8px 0;font-family:Quicksand,sans-serif}
   h1{color:#fff;font:600 40px Caveat,cursive}
   #libro{--w:min(78vw,44dvh,360px);position:relative;width:var(--w);height:calc(var(--w) * 1.5);margin:22px auto;perspective:1600px;touch-action:pan-y;transition:transform .6s}
-  .hoja{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .7s ease,z-index 0s .3s}
+  .hoja{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .7s ease}
   .cara{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:7%;border-radius:4px 16px 16px 4px;color:#43205a;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 24px rgba(40,0,70,.4);
     background:linear-gradient(90deg,rgba(0,0,0,.14),transparent 9%),repeating-linear-gradient(0deg,transparent 0 17px,rgba(110,60,150,.09) 17px 18px),repeating-linear-gradient(90deg,transparent 0 17px,rgba(110,60,150,.09) 17px 18px),#fbf7ef}
   .dorso{transform:rotateY(180deg);text-align:left;align-items:stretch;overflow:hidden}
@@ -113,8 +113,18 @@ function ir(n) {
   actual = Math.max(0, Math.min(n, hojas.length - 1));
   hojas.forEach((hoja, i) => {
     const k = i - actual, p = Math.min(Math.max(k, 0), 4);
-    hoja.style.transform = k < 0 ? 'rotateY(-180deg)' : `translateX(${p * 8}px) scaleY(${1 - p * .025})`;
-    hoja.style.zIndex = k < 0 ? i : hojas.length * 2 - i;
+    // Mismas funciones en los dos estados para que gire siempre por delante.
+    hoja.style.transform = `translateX(${p * 8}px) rotateY(${k < 0 ? -180 : 0}deg) scaleY(${1 - p * .025})`;
+    const capa = k < 0 ? i : hojas.length * 2 - i;
+    const gira = hoja.dataset.pasada !== undefined && hoja.dataset.pasada !== String(k < 0);
+    hoja.dataset.pasada = k < 0;
+    if (gira) {
+      // La hoja en movimiento queda arriba de todo hasta terminar el giro.
+      clearTimeout(hoja.espera);
+      hoja.style.zIndex = 1000;
+      hoja.espera = setTimeout(() => { hoja.style.zIndex = hoja.capa; hoja.espera = null; }, 700);
+    } else if (!hoja.espera) hoja.style.zIndex = capa;
+    hoja.capa = capa;
     hoja.style.visibility = k > 4 || k < -2 ? 'hidden' : 'visible';
     hoja.inert = k !== 0;
   });
