@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería de fotos</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Quicksand:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:16px;text-align:center}
+  h1{color:#fff;font:600 44px Caveat,cursive}
+  #tablero{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:30px 14px;margin:28px 0}
+  .polaroid{position:relative;border:0;background:#fffdf8;padding:8px 8px 6px;box-shadow:0 8px 18px rgba(40,0,70,.4);transform:rotate(var(--giro));transition:transform .25s;cursor:pointer}
+  .polaroid::before{content:'';position:absolute;top:-10px;left:30%;width:40%;height:20px;background:rgba(255,190,220,.75);transform:rotate(calc(var(--giro) * -2))}
+  .polaroid:hover,.polaroid:focus-visible{transform:scale(1.05);z-index:2}
+  .polaroid img,.falta{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center;background:#eadcf3}
+  .falta{display:grid;place-items:center;color:#8a5aa8;font:600 14px Quicksand,sans-serif}
+  .pie{display:block;min-height:34px;padding-top:4px;color:#43205a;font:600 20px/1.1 Caveat,cursive;overflow-wrap:anywhere}
+  dialog{margin:auto;border:0;padding:14px;width:min(94vw,860px);max-height:92dvh;overflow:auto;background:#fffdf8;color:#43205a}
+  dialog::backdrop{background:rgba(25,4,40,.85)}
+  .ficha{display:flex;flex-direction:column;gap:14px}
+  .ficha img{display:block;align-self:center;width:min(100%,44dvh);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center}
+  .carta{text-align:left;font-family:Quicksand,sans-serif}
+  .carta h2{font:600 30px Caveat,cursive}
+  .carta time{display:block;margin:4px 0 12px;color:#9a5fb8;font-size:14px}
+  .carta p{white-space:pre-line;line-height:1.7;overflow-wrap:anywhere}
+  .cerrar{float:right;width:38px;height:38px;margin:0 0 8px 8px;border:0;border-radius:50%;background:#7d2fa8;color:#fff;font-size:18px;cursor:pointer}
+  @media (min-width:600px){.ficha{flex-direction:row;align-items:flex-start}.ficha img{align-self:flex-start;width:min(55%,64dvh)}.carta{flex:1}}
+  .volver{color:#fff;font:600 15px Quicksand,sans-serif}
+</style>
+</head>
+<body>
+<canvas id="grainient"></canvas>
+<main>
+  <h1>Nuestros momentos</h1>
+  <div id="tablero"></div>
+  <a class="volver" href="../inicio.html">Volver al inicio</a>
+</main>
+<dialog id="grande">
+  <button class="cerrar" aria-label="Cerrar">✕</button>
+  <div class="ficha">
+    <img alt="">
+    <div class="carta"><h2></h2><time></time><p></p></div>
+  </div>
+</dialog>
+<script src="../js/grainient.js"></script>
+<script src="../js/fotos.js"></script>
+<script>
+const EXTENSIONES = ['jpg', 'jpeg', 'jfif', 'png', 'JPG'];
+const grande = document.getElementById('grande');
+grande.querySelector('.cerrar').onclick = () => grande.close();
+grande.onclick = e => { if (e.target === grande) grande.close(); };
+FOTOS.forEach(({ pie, fecha, texto: historia, posicion = 50 }, i) => {
+  const nombre = 'foto' + (i + 1);
+  const boton = document.createElement('button');
+  boton.className = 'polaroid';
+  boton.style.setProperty('--giro', [-3, 2, -1, 3, -2][i % 5] + 'deg');
+  const img = new Image();
+  img.alt = pie || nombre;
+  img.style.objectPosition = `center ${posicion}%`;
+  const texto = document.createElement('span');
+  texto.className = 'pie';
+  texto.textContent = pie;
+  let n = 0;
+  img.onerror = () => {
+    if (++n < EXTENSIONES.length) { img.src = `../img/galeria/${nombre}.${EXTENSIONES[n]}`; return; }
+    const hueco = document.createElement('span');
+    hueco.className = 'falta';
+    hueco.textContent = nombre;
+    img.replaceWith(hueco);
+  };
+  img.src = `../img/galeria/${nombre}.${EXTENSIONES[0]}`;
+  boton.append(img, texto);
+  boton.onclick = () => {
+    if (!img.isConnected) return;
+    grande.querySelector('img').src = img.src;
+    grande.querySelector('img').alt = img.alt;
+    grande.querySelector('img').style.objectPosition = img.style.objectPosition;
+    grande.querySelector('h2').textContent = pie;
+    grande.querySelector('time').textContent = fecha;
+    grande.querySelector('p').textContent = historia.trim();
+    grande.showModal();
+  };
+  document.getElementById('tablero').appendChild(boton);
+});
+</script>
+</body>
+</html>
