@@ -3,86 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galería de fotos</title>
+<title>Nuestros momentos</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Quicksand:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <style>
-  main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:16px;text-align:center}
-  h1{color:#fff;font:600 44px Caveat,cursive}
-  #tablero{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:30px 14px;margin:28px 0}
-  .polaroid{position:relative;border:0;background:#fffdf8;padding:8px 8px 6px;box-shadow:0 8px 18px rgba(40,0,70,.4);transform:rotate(var(--giro));transition:transform .25s;cursor:pointer}
-  .polaroid::before{content:'';position:absolute;top:-10px;left:30%;width:40%;height:20px;background:rgba(255,190,220,.75);transform:rotate(calc(var(--giro) * -2))}
-  .polaroid:hover,.polaroid:focus-visible{transform:scale(1.05);z-index:2}
-  .polaroid img,.falta{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center;background:#eadcf3}
-  .falta{display:grid;place-items:center;color:#8a5aa8;font:600 14px Quicksand,sans-serif}
-  .pie{display:block;min-height:34px;padding-top:4px;color:#43205a;font:600 20px/1.1 Caveat,cursive;overflow-wrap:anywhere}
+  main{position:relative;z-index:1;text-align:center;overflow:hidden;padding:8px 0;font-family:Quicksand,sans-serif}
+  h1{color:#fff;font:600 40px Caveat,cursive}
+  #libro{--w:min(78vw,44dvh,360px);position:relative;width:var(--w);height:calc(var(--w) * 1.5);margin:22px auto;perspective:1600px;touch-action:pan-y;transition:transform .6s}
+  .hoja{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .7s ease,z-index 0s .3s}
+  .cara{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:7%;border-radius:4px 16px 16px 4px;color:#43205a;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 24px rgba(40,0,70,.4);
+    background:linear-gradient(90deg,rgba(0,0,0,.14),transparent 9%),repeating-linear-gradient(0deg,transparent 0 17px,rgba(110,60,150,.09) 17px 18px),repeating-linear-gradient(90deg,transparent 0 17px,rgba(110,60,150,.09) 17px 18px),#fbf7ef}
+  .dorso{transform:rotateY(180deg);text-align:left;align-items:stretch;overflow:hidden}
+  .dorso time{font-size:13px;color:#8a4fa8}
+  .dorso p{white-space:pre-line;font:600 21px/1.3 Caveat,cursive;margin-top:10px;overflow:hidden}
+  .marco{position:relative;width:100%;background:#fff;padding:6px;box-shadow:0 4px 10px rgba(0,0,0,.25);transform:rotate(var(--giro));border:0;cursor:pointer}
+  .marco::before{content:'';position:absolute;top:-10px;left:32%;width:36%;height:20px;background:rgba(215,160,240,.7);transform:rotate(-4deg)}
+  .marco img,.falta{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover}
+  .falta{display:grid;place-items:center;background:#eadcf3}
+  .pie{font:600 24px/1.1 Caveat,cursive;margin-top:auto;padding-top:8px;overflow-wrap:anywhere}
+  .letras{margin:auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+  .letras b{font:700 30px Georgia,serif;padding:2px 8px;background:#43205a;color:#fff;transform:rotate(-5deg)}
+  .letras b:nth-child(even){background:#e7b8f5;color:#43205a;transform:rotate(6deg);font-family:monospace}
+  .sticker{width:38%}
+  nav{display:flex;justify-content:center;align-items:center;gap:18px;color:#fff}
+  nav button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#7d2fa8;font-size:26px;cursor:pointer}
+  nav button:disabled{opacity:.4}
+  .volver{display:inline-block;margin-top:16px;color:#fff}
   dialog{margin:auto;border:0;padding:14px;width:min(94vw,860px);max-height:92dvh;overflow:auto;background:#fffdf8;color:#43205a}
   dialog::backdrop{background:rgba(25,4,40,.85)}
   .ficha{display:flex;flex-direction:column;gap:14px}
-  .ficha img{display:block;align-self:center;width:min(100%,44dvh);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center}
-  .carta{text-align:left;font-family:Quicksand,sans-serif}
+  .ficha img{align-self:center;width:min(100%,44dvh);aspect-ratio:4/5;object-fit:cover}
+  .carta{text-align:left}
   .carta h2{font:600 30px Caveat,cursive}
   .carta time{display:block;margin:4px 0 12px;color:#9a5fb8;font-size:14px}
   .carta p{white-space:pre-line;line-height:1.7;overflow-wrap:anywhere}
-  .cerrar{float:right;width:38px;height:38px;margin:0 0 8px 8px;border:0;border-radius:50%;background:#7d2fa8;color:#fff;font-size:18px;cursor:pointer}
-  @media (min-width:600px){.ficha{flex-direction:row;align-items:flex-start}.ficha img{align-self:flex-start;width:min(55%,64dvh)}.carta{flex:1}}
-  .volver{color:#fff;font:600 15px Quicksand,sans-serif}
+  .cerrar{float:right;width:38px;height:38px;margin:0 0 8px 8px;border:0;border-radius:50%;background:#7d2fa8;color:#fff;cursor:pointer}
+  @media (min-width:700px){#libro.abierto{transform:translateX(50%)}.ficha{flex-direction:row;align-items:flex-start}.ficha img{align-self:flex-start;width:min(55%,64dvh)}.carta{flex:1}}
+  @media (prefers-reduced-motion:reduce){.hoja,#libro{transition:none}}
 </style>
 </head>
 <body>
 <canvas id="grainient"></canvas>
 <main>
   <h1>Nuestros momentos</h1>
-  <div id="tablero"></div>
+  <div id="libro"></div>
+  <nav><button id="antes" aria-label="Página anterior">‹</button><span id="cuenta" aria-live="polite"></span><button id="despues" aria-label="Página siguiente">›</button></nav>
   <a class="volver" href="../inicio.html">Volver al inicio</a>
 </main>
 <dialog id="grande">
   <button class="cerrar" aria-label="Cerrar">✕</button>
-  <div class="ficha">
-    <img alt="">
-    <div class="carta"><h2></h2><time></time><p></p></div>
-  </div>
+  <div class="ficha"><img alt=""><div class="carta"><h2></h2><time></time><p></p></div></div>
 </dialog>
 <script src="../js/grainient.js"></script>
 <script src="../js/fotos.js"></script>
 <script>
 const EXTENSIONES = ['jpg', 'jpeg', 'jfif', 'png', 'JPG'];
+const libro = document.getElementById('libro');
 const grande = document.getElementById('grande');
-grande.querySelector('.cerrar').onclick = () => grande.close();
-grande.onclick = e => { if (e.target === grande) grande.close(); };
-FOTOS.forEach(({ pie, fecha, texto: historia, posicion = 50 }, i) => {
-  const nombre = 'foto' + (i + 1);
-  const boton = document.createElement('button');
-  boton.className = 'polaroid';
-  boton.style.setProperty('--giro', [-3, 2, -1, 3, -2][i % 5] + 'deg');
+const el = (tag, clase, texto = '') => Object.assign(document.createElement(tag), { className: clase, textContent: texto });
+
+function marco(f, i) {
+  const boton = el('button', 'marco');
+  boton.style.setProperty('--giro', [-2, 2, -1, 1.5][i % 4] + 'deg');
   const img = new Image();
-  img.alt = pie || nombre;
-  img.style.objectPosition = `center ${posicion}%`;
-  const texto = document.createElement('span');
-  texto.className = 'pie';
-  texto.textContent = pie;
+  img.loading = 'lazy';
+  img.alt = f.pie || 'foto' + (i + 1);
+  img.style.objectPosition = `center ${f.posicion ?? 50}%`;
   let n = 0;
   img.onerror = () => {
-    if (++n < EXTENSIONES.length) { img.src = `../img/galeria/${nombre}.${EXTENSIONES[n]}`; return; }
-    const hueco = document.createElement('span');
-    hueco.className = 'falta';
-    hueco.textContent = nombre;
-    img.replaceWith(hueco);
+    if (++n < EXTENSIONES.length) img.src = `../img/galeria/foto${i + 1}.${EXTENSIONES[n]}`;
+    else img.replaceWith(el('span', 'falta', 'foto' + (i + 1)));
   };
-  img.src = `../img/galeria/${nombre}.${EXTENSIONES[0]}`;
-  boton.append(img, texto);
+  img.src = `../img/galeria/foto${i + 1}.${EXTENSIONES[0]}`;
+  boton.append(img);
   boton.onclick = () => {
     if (!img.isConnected) return;
-    grande.querySelector('img').src = img.src;
-    grande.querySelector('img').alt = img.alt;
-    grande.querySelector('img').style.objectPosition = img.style.objectPosition;
-    grande.querySelector('h2').textContent = pie;
-    grande.querySelector('time').textContent = fecha;
-    grande.querySelector('p').textContent = historia.trim();
+    const g = grande.querySelector('img');
+    g.src = img.src; g.alt = img.alt; g.style.objectPosition = img.style.objectPosition;
+    grande.querySelector('h2').textContent = f.pie;
+    grande.querySelector('time').textContent = f.fecha || '';
+    grande.querySelector('p').textContent = (f.texto || '').trim();
     grande.showModal();
   };
-  document.getElementById('tablero').appendChild(boton);
+  return boton;
+}
+
+// Hoja 0 es la tapa. El dorso de cada hoja cuenta la historia de la foto siguiente.
+const hojas = [null, ...FOTOS].map((foto, h) => {
+  const hoja = el('div', 'hoja'), frente = el('div', 'cara'), dorso = el('div', 'cara dorso');
+  if (!foto) {
+    const letras = el('div', 'letras');
+    [...'NOSOTROS'].forEach(l => letras.append(el('b', '', l)));
+    const flor = new Image(); flor.src = '../img/flor.png'; flor.alt = ''; flor.className = 'sticker';
+    const estrella = new Image(); estrella.src = '../img/estrella.png'; estrella.alt = ''; estrella.className = 'sticker';
+    estrella.style.cssText = 'width:20%;align-self:flex-start';
+    frente.append(estrella, letras, flor);
+  } else {
+    frente.append(marco(foto, h - 1), el('span', 'pie', foto.pie));
+  }
+  const sig = FOTOS[h];
+  if (sig) dorso.append(el('span', 'pie', sig.pie), el('time', '', sig.fecha), el('p', '', (sig.texto || '').trim()));
+  hoja.append(frente, dorso);
+  libro.append(hoja);
+  return hoja;
 });
+
+let actual = 0;
+function ir(n) {
+  actual = Math.max(0, Math.min(n, hojas.length - 1));
+  hojas.forEach((hoja, i) => {
+    const k = i - actual, p = Math.min(Math.max(k, 0), 4);
+    hoja.style.transform = k < 0 ? 'rotateY(-180deg)' : `translateX(${p * 8}px) scaleY(${1 - p * .025})`;
+    hoja.style.zIndex = k < 0 ? i : hojas.length * 2 - i;
+    hoja.style.visibility = k > 4 || k < -2 ? 'hidden' : 'visible';
+    hoja.inert = k !== 0;
+  });
+  libro.classList.toggle('abierto', actual > 0);
+  document.getElementById('cuenta').textContent = actual ? `${actual} de ${FOTOS.length}` : 'Tapa';
+  document.getElementById('antes').disabled = actual === 0;
+  document.getElementById('despues').disabled = actual === hojas.length - 1;
+}
+document.getElementById('antes').onclick = () => ir(actual - 1);
+document.getElementById('despues').onclick = () => ir(actual + 1);
+let x0 = null;
+libro.onpointerdown = e => x0 = e.clientX;
+libro.onpointerup = e => {
+  if (x0 === null) return;
+  const dx = e.clientX - x0; x0 = null;
+  if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1));
+};
+grande.querySelector('.cerrar').onclick = () => grande.close();
+grande.onclick = e => { if (e.target === grande) grande.close(); };
+ir(0);
 </script>
 </body>
 </html>
