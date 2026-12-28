@@ -13,19 +13,19 @@
   .polaroid{position:relative;border:0;background:#fffdf8;padding:8px 8px 6px;box-shadow:0 8px 18px rgba(40,0,70,.4);transform:rotate(var(--giro));transition:transform .25s;cursor:pointer}
   .polaroid::before{content:'';position:absolute;top:-10px;left:30%;width:40%;height:20px;background:rgba(255,190,220,.75);transform:rotate(calc(var(--giro) * -2))}
   .polaroid:hover,.polaroid:focus-visible{transform:scale(1.05);z-index:2}
-  .polaroid img,.falta{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#eadcf3}
+  .polaroid img,.falta{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center;background:#eadcf3}
   .falta{display:grid;place-items:center;color:#8a5aa8;font:600 14px Quicksand,sans-serif}
   .pie{display:block;min-height:34px;padding-top:4px;color:#43205a;font:600 20px/1.1 Caveat,cursive;overflow-wrap:anywhere}
   dialog{margin:auto;border:0;padding:14px;width:min(94vw,860px);max-height:92dvh;overflow:auto;background:#fffdf8;color:#43205a}
   dialog::backdrop{background:rgba(25,4,40,.85)}
   .ficha{display:flex;flex-direction:column;gap:14px}
-  .ficha img{width:100%;max-height:55dvh;object-fit:contain}
+  .ficha img{display:block;align-self:center;width:min(100%,44dvh);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center}
   .carta{text-align:left;font-family:Quicksand,sans-serif}
   .carta h2{font:600 30px Caveat,cursive}
   .carta time{display:block;margin:4px 0 12px;color:#9a5fb8;font-size:14px}
   .carta p{white-space:pre-line;line-height:1.7;overflow-wrap:anywhere}
   .cerrar{float:right;width:38px;height:38px;margin:0 0 8px 8px;border:0;border-radius:50%;background:#7d2fa8;color:#fff;font-size:18px;cursor:pointer}
-  @media (min-width:600px){.ficha{flex-direction:row;align-items:flex-start}.ficha img{width:55%;max-height:80dvh}.carta{flex:1}}
+  @media (min-width:600px){.ficha{flex-direction:row;align-items:flex-start}.ficha img{align-self:flex-start;width:min(55%,64dvh)}.carta{flex:1}}
   .volver{color:#fff;font:600 15px Quicksand,sans-serif}
 </style>
 </head>
